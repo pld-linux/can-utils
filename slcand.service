@@ -1,0 +1,15 @@
+[Unit]
+Description=SocketCAN serial line (SLCAN) interface daemon
+Documentation=man:slcand(8)
+After=network-pre.target
+Before=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/sysconfig/slcand
+ExecStart=/usr/bin/slcand -F ${SLCAND_OPT} ${SLCAND_TTY} ${SLCAND_IF}
+ExecStartPost=/bin/sh -c 'sleep 1; /sbin/ip link set ${SLCAND_IF} up'
+ExecStopPost=-/sbin/ip link set ${SLCAND_IF} down
+
+[Install]
+WantedBy=multi-user.target
