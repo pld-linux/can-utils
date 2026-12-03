@@ -2,7 +2,7 @@ Summary:	SocketCAN userspace utilities and tools
 Summary(pl.UTF-8):	Narzędzia użytkownika dla SocketCAN
 Name:		can-utils
 Version:	2025.01
-Release:	1
+Release:	2
 License:	GPL v2 or BSD
 Group:		Networking/Admin
 Source0:	https://github.com/linux-can/can-utils/archive/v%{version}/%{name}-%{version}.tar.gz
@@ -132,7 +132,6 @@ fi
 
 %postun	slcand
 %systemd_reload
-%systemd_trigger slcand.service
 
 %files
 %defattr(644,root,root,755)
